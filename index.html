@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Adda Arcade</title>
+    <meta name="description" content="Card and board games with your friends, phone to phone. Color Clash, No Mercy, Callbreak, Hold'em and Ludo. No accounts, no server." />
+    <meta name="theme-color" content="#0c2a20" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Adda Arcade" />
+    <meta property="og:title" content="Adda Arcade" />
+    <meta property="og:description" content="Join my table. Card and board games, phone to phone." />
+    <meta property="og:image" content="/icons/icon-512.png" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <script>
+      try {
+        var s = JSON.parse(localStorage.getItem('adda.profile.v1') || '{}');
+        var t = s && s.state && s.state.settings && s.state.settings.theme;
+        if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Adda Arcade needs JavaScript to deal the cards.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

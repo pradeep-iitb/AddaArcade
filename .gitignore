@@ -1,0 +1,13 @@
+node_modules
+dist
+dev-dist
+coverage
+test-results
+playwright-report
+*.local
+.env
+.DS_Store
+.impeccable/review
+.impeccable/mocks
+.taste-skill
+shots
