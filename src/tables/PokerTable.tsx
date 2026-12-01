@@ -138,7 +138,7 @@ export default function PokerTable({ view, me, move }: TableProps<PKView>) {
           // Few opponents bunch toward the top; a full table wraps down both sides.
           const span = [0, 0, 0.5, 0.8, 1.0][k] ?? 1.16;
           const angle = Math.PI * (1.5 - span / 2 + t * span);
-          const x = 50 + Math.cos(angle) * 44;
+          const x = Math.min(88, Math.max(12, 50 + Math.cos(angle) * 44));
           const y = 50 + Math.sin(angle) * (n > 6 ? 44 : 40);
           return (
             <div key={s.id} className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: `${x}%`, top: `${y}%` }}>
