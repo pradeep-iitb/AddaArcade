@@ -502,7 +502,7 @@ export class RoomHost {
     const matchId = this.lobby.matchId;
     const actor = game.pendingActors(state).find((p) => this.isAuto(p));
     if (actor && game.botMove) {
-      const delay = BOT_DELAY[game.id] ?? 900;
+      const delay = game.botDelayMs?.(state) ?? BOT_DELAY[game.id] ?? 900;
       this.botTimer = setTimeout(() => {
         if (this.state !== state || this.lobby.matchId !== matchId) return;
         try {

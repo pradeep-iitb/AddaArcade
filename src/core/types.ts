@@ -57,6 +57,8 @@ export interface GameModule<State, Move, PlayerView, Options> {
   pendingActors(state: State): string[];
   /** Optional auto-advance (next round, turn timer, forced single moves). */
   scheduled?(state: State): ScheduledMove<Move> | null;
+  /** How long a bot waits before acting in this state (default per game). */
+  botDelayMs?(state: State): number;
   /** Standings if the host ends the game early (e.g. poker chip leader). */
   standings?(state: State): GameResult;
 }

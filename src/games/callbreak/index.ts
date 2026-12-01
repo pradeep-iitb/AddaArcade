@@ -394,6 +394,12 @@ export const callbreak: GameModule<CBState, CBMove, CBView, CBOptions> = {
     return { winners: s.players.filter((p) => s.totals[p] === best), scores: { ...s.totals } };
   },
 
+  botDelayMs(s) {
+    // give everyone a moment to see who took the last trick before the next lead
+    if (s.phase === 'playing' && s.trick.length === 0 && s.lastTrick) return 1700;
+    return s.phase === 'bidding' ? 900 : 800;
+  },
+
   botMove(s, pid) {
     if (s.phase === 'roundOver') return { type: 'nextRound' };
     if (s.phase === 'bidding') return { type: 'bid', bid: botBid(s.hands[pid], s.opts.maxBid) };
